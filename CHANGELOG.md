@@ -170,6 +170,7 @@ package and the command stay `autoxgb`.
 - CI now audits locked Python dependencies with `pip-audit` and production
   Studio dependencies with `npm audit`, and Dependabot tracks Python lockfile
   updates (#72).
+- AutoLagSelector rejects invalid max_lags, min_lags, significance_level and seasonal_period values; a negative seasonal_period no longer produces negative (future) lags (#276).
 - AutoLagSelector's no-significant-lag fallback respects max_lags instead of returning lags 2, 3 or the seasonal period above it (#277).
 - `TemporalForecaster.predict` raises `ValueError` when a model fitted with
   exogenous columns receives missing, too-short or misnamed `exog_future` values,
