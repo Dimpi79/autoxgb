@@ -159,6 +159,8 @@ package and the command stay `autoxgb`.
 ### Fixed
 - `ModelRegistry.register_model` and `promote_model` now reject unsupported stage
   names before registry metadata or model files are changed (#228).
+- Temporal forecast metrics, including `calculate_all`, raise `ValueError` when
+  both the actual and predicted series are empty (#235).
 - `PerformanceMonitor` marks a batch whose metrics fail to compute as degraded and
   records the error in its alerts, instead of reporting it as healthy (#240).
 - `HolidayCalendar.get_holidays_in_range` raises `ValueError` naming both dates
