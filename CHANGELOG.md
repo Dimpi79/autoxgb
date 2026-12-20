@@ -157,6 +157,8 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- `ModelRegistry.register_model` and `promote_model` now reject unsupported stage
+  names before registry metadata or model files are changed (#228).
 - `AutoTemporalFeatures.transform` always creates the 7/14/30 EMA columns, so a
   short scoring batch has the same feature columns as training (#232).
 - `AutoLagSelector` interpolates interior gaps and trims missing values at the edges
