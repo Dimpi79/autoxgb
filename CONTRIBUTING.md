@@ -45,6 +45,13 @@ uv run mypy src
 cd studio-ui/dashboard && npm run build    # if you touched the UI: vue-tsc type-check, then build
 ```
 
+Audit the locked dependencies locally before a dependency or release pull request:
+
+```bash
+uv export --all-extras --format requirements-txt --no-hashes --no-emit-project -o /tmp/autoxgb-requirements.txt && uvx --python 3.12 pip-audit --disable-pip --no-deps --strict -r /tmp/autoxgb-requirements.txt
+cd studio-ui/dashboard && npm ci && npm audit --omit=dev --audit-level=high
+```
+
 `uv run black src tests examples scripts` and `uv run ruff check --fix ...` fix
 most findings. The pre-commit hooks run the same tools.
 

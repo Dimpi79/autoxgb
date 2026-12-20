@@ -162,6 +162,8 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- CI now audits locked Python dependencies with `pip-audit` and production
+  Studio dependencies with `npm audit`, and Dependabot tracks Python lockfile updates.
 - `TemporalForecaster.predict` raises `ValueError` when a model fitted with
   exogenous columns receives missing, too-short or misnamed `exog_future` values,
   instead of silently forecasting with missing inputs.

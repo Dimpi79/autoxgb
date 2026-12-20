@@ -1,0 +1,52 @@
+name: Dependency audit
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Locked Python dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Export locked dependencies
+        run: uv export --all-extras --format requirements-txt --no-hashes --no-emit-project -o /tmp/autoxgb-requirements.txt
+      - name: Audit Python dependencies
+        shell: bash
+        run: |
+          ignore_args=()
+          while IFS=',' read -r advisory reason review_date; do
+            advisory="${advisory#"${advisory%%[![:space:]]*}"}"
+            advisory="${advisory%"${advisory##*[![:space:]]}"}"
+            if [[ -n "$advisory" && "$advisory" != "#"* ]]; then
+              ignore_args+=(--ignore-vuln "$advisory")
+            fi
+          done < .github/pip-audit-ignore.txt
+          uvx --python 3.12 pip-audit --disable-pip --no-deps --strict -r /tmp/autoxgb-requirements.txt "${ignore_args[@]}"
+
+  studio:
+    name: Studio production dependencies
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio-ui/dashboard
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio-ui/dashboard/package-lock.json
+      - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
