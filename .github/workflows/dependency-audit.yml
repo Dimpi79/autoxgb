@@ -28,7 +28,13 @@ jobs:
           while IFS=',' read -r advisory reason review_date; do
             advisory="${advisory#"${advisory%%[![:space:]]*}"}"
             advisory="${advisory%"${advisory##*[![:space:]]}"}"
-            if [[ -n "$advisory" && "$advisory" != "#"* ]]; then
+            review_date="${review_date#"${review_date%%[![:space:]]*}"}"
+            review_date="${review_date%"${review_date##*[![:space:]]}"}"
+            if [[ -n "$advisory" && "$advisory" != "#"* && -n "$review_date" ]]; then
+              expiry_epoch="$(date -u -d "$review_date" +%s 2>/dev/null || true)"
+              if [[ -z "$expiry_epoch" || "$expiry_epoch" -le "$(date -u +%s)" ]]; then
+                continue
+              fi
               ignore_args+=(--ignore-vuln "$advisory")
             fi
           done < .github/pip-audit-ignore.txt

@@ -1,2 +1,2 @@
 # Accepted pip-audit advisories.
-# Format: ADVISORY_ID,reason,YYYY-MM-DD review date
+# Format: ADVISORY_ID,reason,YYYY-MM-DD expiry date
