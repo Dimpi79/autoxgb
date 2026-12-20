@@ -409,14 +409,12 @@ class DatasetDiagnostics:
     def _report_missing_values(self) -> str:
         """Generate missing values section."""
         missing = self.analysis_results["missing_values"]
-        sections = [
-            f"""## Missing Values
+        sections = [f"""## Missing Values
 
 - **Total Missing:** {missing['total_missing']:,}
 - **Overall Missing Percentage:** {missing['overall_missing_percentage']:.2f}%
 - **Columns with Missing Values:** {missing['columns_with_missing']}
-"""
-        ]
+"""]
 
         if missing["missing_by_column"]:
             sections.append("\n### Columns with Missing Values\n")

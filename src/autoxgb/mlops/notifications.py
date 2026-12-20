@@ -330,7 +330,7 @@ class NotificationService:
             "error": "#f44336",  # Red
         }
 
-        payload = {
+        payload: Dict[str, Any] = {
             "text": subject,
             "attachments": [
                 {
