@@ -159,6 +159,15 @@ package and the command stay `autoxgb`.
 ### Fixed
 - `ModelRegistry.register_model` and `promote_model` now reject unsupported stage
   names before registry metadata or model files are changed (#228).
+- `PerformanceMonitor` marks a batch whose metrics fail to compute as degraded and
+  records the error in its alerts, instead of reporting it as healthy (#240).
+- `HolidayCalendar.get_holidays_in_range` raises `ValueError` naming both dates
+  when the start is after the end, instead of returning `[]`; a one-day range
+  stays valid (#238).
+- `AutoTemporalFeatures.transform` returns the caller's rows in their original
+  order and index, even when the input is not sorted by time (#233).
+  `TemporalForecaster.fit` resets the index before fitting, so a duplicated one
+  cannot misalign its rows.
 - `AutoTemporalFeatures.transform` always creates the 7/14/30 EMA columns, so a
   short scoring batch has the same feature columns as training (#232).
 - `AutoLagSelector` interpolates interior gaps and trims missing values at the edges
